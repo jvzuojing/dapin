@@ -305,7 +305,7 @@ const colorOf = (t: number) => stopsColor(RATE_STOPS, t)
 
 /** 四率模式下地图面的统一底色：恢复参考稿的中蓝色（加四率条之前的老地图色）。
  *  悬停高亮仍走 emphasis 的亮青色，不变 */
-const QUALITY_REGION_COLOR = '#2b7ecf'
+const QUALITY_REGION_COLOR = '#49a6ff'
 
 /** 无指标数据时所有面统一用色阶中段的基准色：不再散列着色，也不伪装数值高低；
  *  相邻块靠细边框、3D 侧面明暗和悬停高亮区分 */
@@ -324,10 +324,10 @@ interface QualityMetricDef {
 }
 
 const QUALITY_METRICS: QualityMetricDef[] = [
-  { key: 'accountRate', label: '嘎查村社区账号开通推广率', color: '#40e0ff' },
+  { key: 'accountRate', label: '嘎查村社区账号开通推广率', color: '#1affef' },
   { key: 'popHouseRate', label: '人口、房屋基础数据完善率', color: '#3ddc97' },
-  { key: 'entRate', label: '企业（九小场所）基础数据完善率', color: '#f7c948' },
-  { key: 'linkRate', label: '人房关联率', color: '#b48cff' }
+  { key: 'entRate', label: '企业（九小场所）基础数据完善率', color: '#ffd02b' },
+  { key: 'linkRate', label: '人房关联率', color: '#d569ff' }
 ]
 
 /** 达标阈值：≥99.5% 视为达标（标签用青白色，异常值才用红/黄强调） */
@@ -379,7 +379,7 @@ const showQualityLegend = computed(() => qualityMode.value)
 
 /** 百分比标签配色：<90% 红、90~99.5% 黄、≥99.5% 青白（达标不抢眼） */
 const qualityLabelColor = (v: number) =>
-  v < 90 ? '#ff7a7a' : v < QUALITY_LABEL_MIN ? '#ffd257' : '#8beaff'
+  v < 90 ? '#ff4f4f' : v < QUALITY_LABEL_MIN ? '#ffd02b' : '#8beaff'
 
 /** 单个盟市的四率数据 → geo3D 坐标系数据点（4 根条 + 每条顶百分比 + 盟市名） */
 const qualitySeriesData = () => {
@@ -444,10 +444,10 @@ const qualityTipFormatter = (params: any) => {
       color ? `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${color};"></span>` : ''
     }<span>${label}</span><span style="margin-left:auto;font-family:'DIN','Consolas',monospace;font-weight:bold;${color ? `color:${color};` : 'color:#7fe3ff;'}">${Number(v).toFixed(2)}%</span></div>`
   return `<div style="min-width:190px;">
-    <div style="font-weight:bold;color:#9fe8ff;margin-bottom:2px;">${shortName(name)}·数据质量</div>
+    <div style="font-weight:bold;color:#bdd4ff;margin-bottom:2px;">${shortName(name)}·数据质量</div>
     ${QUALITY_METRICS.map((m) => {
       const v = Number(item[m.key]) || 0
-      return row(m.label, v, v < 90 ? '#ff7a7a' : v < QUALITY_LABEL_MIN ? '#ffd257' : m.color)
+      return row(m.label, v, v < 90 ? '#ff4f4f' : v < QUALITY_LABEL_MIN ? '#ffd02b' : m.color)
     }).join('')}
   </div>`
 }
@@ -558,7 +558,7 @@ const buildOption = () => {
             borderColor: 'rgba(90,150,230,.5)',
             borderWidth: 1,
             padding: [10, 12],
-            textStyle: { color: '#dceaff', fontSize: chartFont(12) },
+            textStyle: { color: '#bdd4ff', fontSize: chartFont(12) },
             extraCssText: 'box-shadow:0 6px 20px rgba(0,20,60,.45);border-radius:4px;',
             formatter: qualityTipFormatter
           }
@@ -581,7 +581,7 @@ const buildOption = () => {
       },
       emphasis: {
         itemStyle: {
-          color: '#5ce8ff',
+          color: '#1affef',
           borderWidth: 2,
           borderColor: 'rgba(230,252,255,.95)'
         },
@@ -812,7 +812,7 @@ const buildOption2D = () => {
       borderColor: 'rgba(90,150,230,.5)',
       borderWidth: 1,
       padding: [10, 12],
-      textStyle: { color: '#dceaff', fontSize: chartFont(12) },
+      textStyle: { color: '#bdd4ff', fontSize: chartFont(12) },
       extraCssText: 'box-shadow:0 6px 20px rgba(0,20,60,.45);border-radius:4px;',
       formatter: quality
         ? qualityTipFormatter
@@ -842,7 +842,7 @@ const buildOption2D = () => {
         }
       },
       emphasis: {
-        itemStyle: { areaColor: '#5ce8ff' },
+        itemStyle: { areaColor: '#1affef' },
         label: { show: true, color: '#ffffff' }
       },
       regions: allNames.map((name) => ({ name, itemStyle: { areaColor: colorOfName(name) } }))
@@ -856,7 +856,7 @@ const buildOption2D = () => {
         itemStyle: { areaColor: 'transparent', borderColor: 'transparent' },
         label: { show: false },
         emphasis: {
-          itemStyle: { areaColor: 'rgba(92,232,255,.35)' },
+          itemStyle: { areaColor: 'rgba(26,255,239,.35)' },
           label: { show: false }
         }
       },
@@ -1030,7 +1030,7 @@ defineExpose({ resize })
   z-index: 2;
   padding: 8px 12px 9px;
   background: linear-gradient(180deg, rgba(14, 34, 68, 0.82) 0%, rgba(8, 24, 58, 0.72) 100%);
-  border: 1px solid rgba(64, 158, 255, 0.35);
+  border: 1px solid rgba(73, 166, 255, 0.35);
   border-radius: 4px;
   pointer-events: none;
   backdrop-filter: blur(2px);
@@ -1039,7 +1039,7 @@ defineExpose({ resize })
 .ql-title {
   font-size: calc(13px * var(--font-boost-sm));
   font-weight: bold;
-  color: #9fe8ff;
+  color: #bdd4ff;
   letter-spacing: 1px;
   margin-bottom: 6px;
 }
@@ -1056,12 +1056,12 @@ defineExpose({ resize })
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  box-shadow: 0 0 6px rgba(64, 224, 255, 0.45);
+  box-shadow: 0 0 6px rgba(26, 255, 239, 0.45);
 }
 
 .ql-name {
   font-size: calc(12px * var(--font-boost-sm));
-  color: #c8d6f5;
+  color: #bdd4ff;
   white-space: nowrap;
 }
 

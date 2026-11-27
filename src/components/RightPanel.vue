@@ -37,7 +37,6 @@
       <div class="sys-section sys-section-dept">
         <div class="sys-section-title">
           部门访问列表
-          <button class="panel-action-btn" @click="showDeptDialog = true">查看全部</button>
         </div>
         <div class="dept-inline-overview">
           <div class="dept-inline-card">
@@ -54,14 +53,16 @@
             <div class="dept-inline-extra">访问次数 {{ topDeptAccess.visits }}</div>
           </div>
         </div>
-        <div class="dept-inline-table">
+        <div ref="deptListHost" class="dept-inline-table">
           <div class="dept-row dept-row-head">
             <span>排名</span><span>部门名称</span><span>访问次数</span>
           </div>
-          <div v-for="(row, idx) in inlineDeptRows" :key="idx" class="dept-row">
-            <span class="dept-rank" :class="`dept-rank-${Math.min(idx + 1, 4)}`">{{ idx + 1 }}</span>
-            <span class="dept-name" :title="row.department">{{ row.department }}</span>
-            <span class="cell-cyan">{{ row.visits }}</span>
+          <div class="dept-inline-scroll">
+            <div v-for="(row, idx) in deptAccessList" :key="idx" class="dept-row">
+              <span class="dept-rank" :class="`dept-rank-${Math.min(idx + 1, 4)}`">{{ idx + 1 }}</span>
+              <span class="dept-name" :title="row.department">{{ row.department }}</span>
+              <span class="cell-cyan">{{ row.visits }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -211,56 +212,6 @@
       </section>
     </div>
 
-    <el-dialog
-      v-model="showDeptDialog"
-      width="820px"
-      :close-on-click-modal="false"
-      align-center
-      class="dark-dialog dept-access-dialog"
-    >
-      <template #header>
-        <div class="dept-dialog-header">
-          <div>
-            <div class="dept-dialog-title">部门访问列表</div>
-            <div class="dept-dialog-subtitle">当前查询周期内各部门访问次数排名</div>
-          </div>
-          <div class="dept-dialog-header-tag">按访问量排序</div>
-        </div>
-      </template>
-
-      <div class="dept-dialog-overview">
-        <div class="dept-overview-card">
-          <div class="dept-overview-label">部门数</div>
-          <div class="dept-overview-value">{{ deptAccessList.length }}</div>
-        </div>
-        <div class="dept-overview-card">
-          <div class="dept-overview-label">总访问量</div>
-          <div class="dept-overview-value">{{ totalDeptVisits }}</div>
-        </div>
-        <div class="dept-overview-card dept-overview-card-wide">
-          <div class="dept-overview-label">最高访问部门</div>
-          <div class="dept-overview-value dept-overview-text">{{ topDeptAccess.department }}</div>
-          <div class="dept-overview-extra">访问次数 {{ topDeptAccess.visits }}</div>
-        </div>
-      </div>
-
-      <div class="dept-dialog-table-wrap">
-        <el-table :data="deptAccessList" size="small" class="dept-dialog-table" height="460">
-          <el-table-column label="排名" width="80" align="center">
-            <template #default="{ $index }">
-              <span class="dept-rank" :class="`dept-rank-${Math.min($index + 1, 4)}`">{{ $index + 1 }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column prop="department" label="部门名称" show-overflow-tooltip />
-          <el-table-column prop="visits" label="访问次数" width="140" align="center">
-            <template #default="{ row }">
-              <span class="cell-cyan">{{ row.visits }}</span>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-    </el-dialog>
-
     <!-- 基础特色场景弹窗 -->
     <el-dialog
       v-model="showSceneDialog"
@@ -308,22 +259,17 @@ import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import { useScaledData, useRegionData } from '../composables/useRegionData'
 import { useDashboardApi } from '../composables/useDashboardApi'
+import { useTableAutoScroll } from '../composables/useTableAutoScroll'
 
 const { systemUsageAll, systemUsageCity, systemUsageDept, rootDatabase, simplifyOverview, backflowData, politicalLegalData, sceneData } = useScaledData()
 const { selectedRegion, scaleVersion } = useRegionData()
-const { setAccessTimeType, loadAccessList, accessRegionList, accessDeptList, globalDataLoading, accessTimeLoading, reportStats } = useDashboardApi()
+const { setAccessTimeType, loadAccessList, reportStats } = useDashboardApi()
 
 const showSceneDialog = ref(false)
-const showDeptDialog = ref(false)
 
 const dpr = window.devicePixelRatio || 1
 
 const queryPeriod = ref('week')
-
-// 部门访问列表弹窗：数据未加载过时按需拉取
-watch(showDeptDialog, (visible) => {
-  if (visible && !accessDeptList.value) loadAccessList('dept')
-})
 
 /** 三块同屏后，地区/部门明细在挂载时一次取回，不再依赖 tab 点击 */
 const loadSysDetails = () => {
@@ -368,14 +314,14 @@ const updateTrendChart = () => {
     xAxis: {
       type: 'category',
       data: systemUsageAll.value.dates,
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.2)' } },
-      axisLabel: { color: '#7a93c4', fontSize: chartFont(11), margin: 6 }
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.2)' } },
+      axisLabel: { color: '#687ea9', fontSize: chartFont(11), margin: 6 }
     },
     yAxis: {
       type: 'value',
       axisLine: { show: false },
-      axisLabel: { color: '#7a93c4', fontSize: chartFont(11), margin: 6 },
-      splitLine: { lineStyle: { color: 'rgba(64,158,255,0.08)' } }
+      axisLabel: { color: '#687ea9', fontSize: chartFont(11), margin: 6 },
+      splitLine: { lineStyle: { color: 'rgba(73,166,255,0.08)' } }
     },
     series: [
       {
@@ -383,7 +329,7 @@ const updateTrendChart = () => {
         type: 'line',
         data: systemUsageAll.value.visits,
         smooth: true,
-        itemStyle: { color: '#40e0ff' },
+        itemStyle: { color: '#1affef' },
         lineStyle: { width: 2 },
         symbol: 'circle',
         symbolSize: 6,
@@ -392,8 +338,8 @@ const updateTrendChart = () => {
         label: { show: false },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(64,224,255,0.4)' },
-            { offset: 1, color: 'rgba(64,224,255,0.02)' }
+            { offset: 0, color: 'rgba(26,255,239,0.4)' },
+            { offset: 1, color: 'rgba(26,255,239,0.02)' }
           ])
         }
       }
@@ -409,9 +355,9 @@ const updateCityChart = () => {
     xAxis: {
       type: 'category',
       data: systemUsageCity.value.cities,
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.2)' } },
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.2)' } },
       axisLabel: {
-        color: '#a9c8f5',
+        color: '#bdd4ff',
         fontSize: chartFont(10, true),
         interval: 0,
         rotate: 20,
@@ -422,8 +368,8 @@ const updateCityChart = () => {
     yAxis: {
       type: 'value',
       axisLine: { show: false },
-      axisLabel: { color: '#7a93c4', fontSize: chartFont(11), margin: 6 },
-      splitLine: { lineStyle: { color: 'rgba(64,158,255,0.08)' } }
+      axisLabel: { color: '#687ea9', fontSize: chartFont(11), margin: 6 },
+      splitLine: { lineStyle: { color: 'rgba(73,166,255,0.08)' } }
     },
     series: [
       {
@@ -432,8 +378,8 @@ const updateCityChart = () => {
         data: systemUsageCity.value.visits,
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#409eff' },
-            { offset: 1, color: 'rgba(64,158,255,0.1)' }
+            { offset: 0, color: '#49a6ff' },
+            { offset: 1, color: 'rgba(73,166,255,0.1)' }
           ]),
           borderRadius: [2, 2, 0, 0]
         },
@@ -469,8 +415,9 @@ const deptAccessList = computed(() => systemUsageDept.value.departments.map((dep
   visits: systemUsageDept.value.visits[index] ?? 0
 })))
 
-/** 内嵌部门列表只显示前 8 行，完整排名在「查看全部」弹窗 */
-const inlineDeptRows = computed(() => deptAccessList.value.slice(0, 8))
+/** 部门访问列表：接口返回的就是全部部门，内嵌列表直接全量展示并自动滚动 */
+const deptListHost = ref<HTMLElement | null>(null)
+useTableAutoScroll(deptListHost, () => deptAccessList.value.length, { selector: '.dept-inline-scroll', speed: 1 })
 
 // 部门累计访问量：取 getReportStats 的 totalAccessDeptNum；接口未返回时回退为各部门求和
 const totalDeptVisits = computed(() => {
@@ -575,20 +522,20 @@ onBeforeUnmount(() => {
   gap: 4px;
   white-space: nowrap;
   background: var(--c-card-bg, rgba(30, 50, 100, 0.35));
-  border: 1px solid var(--c-border, rgba(64, 158, 255, 0.25));
+  border: 1px solid var(--c-border, rgba(73, 166, 255, 0.25));
   border-radius: 3px;
   padding: 8px 6px;
 }
 
 .sys-label {
   font-size: calc(11px * var(--font-boost-sm));
-  color: var(--c-text-dim, #7a93c4);
+  color: var(--c-text-dim, #687ea9);
 }
 
 .sys-value {
   font-size: calc(16px * var(--font-boost-md));
   font-weight: bold;
-  color: var(--c-cyan, #40e0ff);
+  color: var(--c-cyan, #1affef);
   font-family: 'DIN', 'Consolas', monospace;
   line-height: 1.3;
 }
@@ -596,7 +543,7 @@ onBeforeUnmount(() => {
 .panel-action-btn {
   border: none;
   background: transparent;
-  color: #40e0ff;
+  color: #1affef;
   font-size: calc(12px * var(--font-boost-sm));
   cursor: pointer;
   padding: 0;
@@ -620,14 +567,14 @@ onBeforeUnmount(() => {
   padding: 0 6px !important;
   border-radius: 11px !important;
   background: #16305c !important;
-  box-shadow: 0 0 0 1px rgba(64, 158, 255, 0.45) inset !important;
+  box-shadow: 0 0 0 1px rgba(73, 166, 255, 0.45) inset !important;
 }
 
 .period-select :deep(.el-input__inner),
 .period-select :deep(.el-select__placeholder),
 .period-select :deep(.el-select__selected-item) {
-  color: #cfe4ff !important;
-  -webkit-text-fill-color: #cfe4ff !important;
+  color: #bdd4ff !important;
+  -webkit-text-fill-color: #bdd4ff !important;
   font-size: calc(11px * var(--font-boost-sm)) !important;
   line-height: 22px !important;
 }
@@ -643,7 +590,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   padding: 4px 0 6px;
-  border-bottom: 1px solid rgba(64, 158, 255, 0.12);
+  border-bottom: 1px solid rgba(73, 166, 255, 0.12);
 }
 
 .sys-section:last-child {
@@ -663,7 +610,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   color: #8fd9ff;
   padding-left: 8px;
-  border-left: 3px solid #40e0ff;
+  border-left: 3px solid #1affef;
   margin-bottom: 4px;
 }
 
@@ -686,18 +633,18 @@ onBeforeUnmount(() => {
   min-width: 0;
   padding: 5px 8px;
   border-radius: 5px;
-  border: 1px solid rgba(64, 158, 255, 0.22);
+  border: 1px solid rgba(73, 166, 255, 0.22);
   background: linear-gradient(180deg, rgba(20, 44, 92, 0.5), rgba(10, 24, 58, 0.45));
 }
 
 .dept-inline-label {
   font-size: calc(10px * var(--font-boost-sm));
-  color: #7a93c4;
+  color: #687ea9;
 }
 
 .dept-inline-value {
   margin-top: 2px;
-  color: #40e0ff;
+  color: #1affef;
   font-size: calc(17px * var(--font-boost-md));
   font-weight: bold;
   font-family: 'DIN', 'Consolas', monospace;
@@ -713,7 +660,7 @@ onBeforeUnmount(() => {
 
 .dept-inline-extra {
   font-size: calc(10px * var(--font-boost-sm));
-  color: #7a93c4;
+  color: #687ea9;
 }
 
 .dept-inline-table {
@@ -724,6 +671,18 @@ onBeforeUnmount(() => {
   flex-direction: column;
 }
 
+/* 全量部门列表的滚动容器：自动滚动 + 支持滚轮手动滚动（悬停时自动滚动已暂停，互不打架） */
+.dept-inline-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none; /* 隐藏滚动条，保持大屏观感 */
+}
+
+.dept-inline-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 .dept-row {
   display: grid;
   grid-template-columns: 34px 1fr 68px;
@@ -731,13 +690,13 @@ onBeforeUnmount(() => {
   gap: 6px;
   padding: 2px 8px;
   font-size: calc(11px * var(--font-boost-sm));
-  color: #cfe3ff;
-  border-bottom: 1px solid rgba(64, 158, 255, 0.1);
+  color: #bdd4ff;
+  border-bottom: 1px solid rgba(73, 166, 255, 0.1);
   flex: 0 0 auto;
 }
 
 .dept-row-head {
-  color: #40e0ff;
+  color: #1affef;
   background: rgba(30, 50, 100, 0.5);
   font-weight: 600;
 }
@@ -980,7 +939,7 @@ onBeforeUnmount(() => {
 .sr-title {
   font-size: calc(11px * var(--font-boost-sm));
   line-height: 1.3;
-  color: #cfe3ff;
+  color: #bdd4ff;
   text-align: center;
   white-space: nowrap;
 }
@@ -1046,7 +1005,7 @@ onBeforeUnmount(() => {
 }
 
 .clickable-scene:hover {
-  background: rgba(64, 224, 255, 0.08);
+  background: rgba(26, 255, 239, 0.08);
 }
 
 /* 场景弹窗 */
@@ -1068,11 +1027,11 @@ onBeforeUnmount(() => {
 }
 
 .scene-dialog-header b {
-  color: #40e0ff;
+  color: #1affef;
 }
 
 .scene-dialog-body {
-  border: 1px solid rgba(64, 224, 255, 0.35);
+  border: 1px solid rgba(26, 255, 239, 0.35);
   padding: 14px 16px;
   height: 60vh;
   overflow-y: auto;
@@ -1088,8 +1047,8 @@ onBeforeUnmount(() => {
 
 .scene-section-title {
   display: inline-block;
-  border: 1px solid #40e0ff;
-  color: #40e0ff;
+  border: 1px solid #1affef;
+  color: #1affef;
   font-size: calc(13px * var(--font-boost-sm));
   font-weight: bold;
   padding: 3px 12px;
@@ -1152,7 +1111,7 @@ onBeforeUnmount(() => {
   font-size: calc(13px * var(--font-boost-sm));
   color: #fff;
   font-weight: bold;
-  border-left: 3px solid var(--c-primary, #409eff);
+  border-left: 3px solid var(--c-primary, #49a6ff);
   padding-left: 8px;
 }
 
@@ -1171,9 +1130,9 @@ onBeforeUnmount(() => {
   justify-content: center;
   min-height: calc(var(--usage-node-min-height, 60px) - 10px);
   border-radius: 6px;
-  border: 1px solid rgba(64, 158, 255, 0.28);
-  background: linear-gradient(180deg, rgba(64, 224, 255, 0.14), rgba(10, 20, 50, 0.22));
-  box-shadow: inset 0 0 14px rgba(64, 224, 255, 0.08);
+  border: 1px solid rgba(73, 166, 255, 0.28);
+  background: linear-gradient(180deg, rgba(26, 255, 239, 0.14), rgba(10, 20, 50, 0.22));
+  box-shadow: inset 0 0 14px rgba(26, 255, 239, 0.08);
   text-align: center;
   padding: 4px 4px;
 }
@@ -1183,14 +1142,14 @@ onBeforeUnmount(() => {
   font-weight: bold;
   font-family: 'DIN', 'Consolas', monospace;
   line-height: 1.2;
-  color: #40e0ff;
-  text-shadow: 0 0 8px rgba(64, 224, 255, 0.45);
+  color: #1affef;
+  text-shadow: 0 0 8px rgba(26, 255, 239, 0.45);
   white-space: nowrap;
 }
 
 .db-node-label {
   font-size: calc(12px * var(--font-boost-sm));
-  color: var(--c-text-dim, #7a93c4);
+  color: var(--c-text-dim, #687ea9);
   margin-top: 2px;
 }
 
@@ -1203,7 +1162,7 @@ onBeforeUnmount(() => {
 
 .backflow-item {
   background: var(--c-card-bg, rgba(30, 50, 100, 0.35));
-  border: 1px solid var(--c-border, rgba(64, 158, 255, 0.25));
+  border: 1px solid var(--c-border, rgba(73, 166, 255, 0.25));
   border-radius: 3px;
   padding: 2px 6px;
   display: flex;
@@ -1213,7 +1172,7 @@ onBeforeUnmount(() => {
 
 .bf-label {
   font-size: calc(13px * var(--font-boost-sm));
-  color: var(--c-text-dim, #7a93c4);
+  color: var(--c-text-dim, #687ea9);
 }
 
 .bf-value {
@@ -1242,9 +1201,9 @@ onBeforeUnmount(() => {
 .zf-node {
   min-height: 62px;
   border-radius: 8px;
-  border: 1px solid rgba(64, 158, 255, 0.28);
-  background: linear-gradient(180deg, rgba(64, 224, 255, 0.14), rgba(10, 20, 50, 0.22));
-  box-shadow: inset 0 0 14px rgba(64, 224, 255, 0.08);
+  border: 1px solid rgba(73, 166, 255, 0.28);
+  background: linear-gradient(180deg, rgba(26, 255, 239, 0.14), rgba(10, 20, 50, 0.22));
+  box-shadow: inset 0 0 14px rgba(26, 255, 239, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1254,133 +1213,23 @@ onBeforeUnmount(() => {
 
 .zf-title {
   font-size: calc(13px * var(--font-boost-sm));
-  color: var(--c-text-dim, #7a93c4);
+  color: var(--c-text-dim, #687ea9);
   white-space: nowrap;
 }
 
 .zf-value {
   font-size: calc(20px * var(--font-boost-lg));
   font-weight: bold;
-  color: #40e0ff;
+  color: #1affef;
   font-family: 'DIN', 'Consolas', monospace;
   margin-bottom: 4px;
   white-space: nowrap;
-  text-shadow: 0 0 8px rgba(64, 224, 255, 0.45);
+  text-shadow: 0 0 8px rgba(26, 255, 239, 0.45);
 }
 
 .cell-cyan {
-  color: #40e0ff;
+  color: #1affef;
   font-weight: bold;
-}
-
-.dept-dialog-table {
-  width: 100%;
-  --el-table-bg-color: transparent;
-  --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: rgba(30, 50, 100, 0.5);
-  --el-table-row-hover-bg-color: rgba(64, 158, 255, 0.12);
-  --el-table-text-color: #cfe3ff;
-  --el-table-header-text-color: #40e0ff;
-  --el-table-border-color: rgba(64, 158, 255, 0.2);
-}
-
-.dept-access-dialog :deep(.el-dialog) {
-  background: linear-gradient(180deg, rgba(8, 20, 52, 0.96), rgba(6, 16, 44, 0.96));
-  border: 1px solid rgba(64, 158, 255, 0.35);
-  box-shadow: 0 0 18px rgba(64, 224, 255, 0.18), inset 0 0 26px rgba(64, 158, 255, 0.08);
-}
-
-.dept-access-dialog :deep(.el-dialog__header) {
-  margin-right: 0;
-  padding: 18px 20px 10px;
-  border-bottom: 1px solid rgba(64, 158, 255, 0.18);
-}
-
-.dept-access-dialog :deep(.el-dialog__body) {
-  padding: 14px 20px 20px;
-}
-
-.dept-dialog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.dept-dialog-title {
-  font-size: calc(20px * var(--font-boost-lg));
-  font-weight: bold;
-  color: #fff;
-  letter-spacing: 1px;
-}
-
-.dept-dialog-subtitle {
-  margin-top: 4px;
-  font-size: calc(12px * var(--font-boost-sm));
-  color: #7a93c4;
-}
-
-.dept-dialog-header-tag {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(64, 224, 255, 0.35);
-  color: #40e0ff;
-  font-size: calc(12px * var(--font-boost-sm));
-  white-space: nowrap;
-  background: rgba(64, 224, 255, 0.08);
-}
-
-.dept-dialog-overview {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.4fr;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.dept-overview-card {
-  min-width: 0;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(64, 158, 255, 0.22);
-  background: linear-gradient(180deg, rgba(20, 44, 92, 0.5), rgba(10, 24, 58, 0.45));
-}
-
-.dept-overview-label {
-  font-size: calc(12px * var(--font-boost-sm));
-  color: #7a93c4;
-}
-
-.dept-overview-value {
-  margin-top: 6px;
-  color: #40e0ff;
-  font-size: calc(24px * var(--font-boost-lg));
-  font-weight: bold;
-  font-family: 'DIN', 'Consolas', monospace;
-  line-height: 1.1;
-}
-
-.dept-overview-card-wide .dept-overview-value {
-  font-size: calc(16px * var(--font-boost-md));
-  line-height: 1.3;
-}
-
-.dept-overview-text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dept-overview-extra {
-  margin-top: 6px;
-  color: var(--c-gold, #ffc75a);
-  font-size: calc(12px * var(--font-boost-sm));
-}
-
-.dept-dialog-table-wrap {
-  border: 1px solid rgba(64, 158, 255, 0.18);
-  border-radius: 8px;
-  overflow: hidden;
-  background: rgba(8, 22, 56, 0.42);
 }
 
 .dept-rank {
@@ -1392,9 +1241,9 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   font-size: calc(12px * var(--font-boost-sm));
   font-weight: bold;
-  color: #cfe3ff;
-  background: rgba(64, 158, 255, 0.14);
-  border: 1px solid rgba(64, 158, 255, 0.22);
+  color: #bdd4ff;
+  background: rgba(73, 166, 255, 0.14);
+  border: 1px solid rgba(73, 166, 255, 0.22);
 }
 
 .dept-rank-1 {

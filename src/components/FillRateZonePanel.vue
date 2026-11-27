@@ -46,11 +46,11 @@ const { regionCoverage, regionCountyCoverage, regionCascaderOptions } = useDashb
 const selectedRegion = inject<Ref<string[]>>('selectedRegion', ref<string[]>([]))
 
 const CHIP_DEFS = [
-  { key: 'autonomous', shortName: '自治区', label: '自治区级部门填报率', color: '#40e0ff' },
-  { key: 'city', shortName: '盟市', label: '盟市级部门填报率', color: '#5dd39e' },
+  { key: 'autonomous', shortName: '自治区', label: '自治区级部门填报率', color: '#1affef' },
+  { key: 'city', shortName: '盟市', label: '盟市级部门填报率', color: '#35fcbd' },
   { key: 'county', shortName: '旗县区', label: '旗县区部门填报率', color: '#8a7dff' },
-  { key: 'township', shortName: '镇街', label: '镇街（苏木）填报率', color: '#f5a623' },
-  { key: 'village', shortName: '村社', label: '村社（嘎查）填报率', color: '#4ea1ff' }
+  { key: 'township', shortName: '镇街', label: '镇街（苏木）填报率', color: '#ffa150' },
+  { key: 'village', shortName: '村社', label: '村社（嘎查）填报率', color: '#49a6ff' }
 ] as const
 
 const clampPercent = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 0)
@@ -224,14 +224,14 @@ const backToAll = () => {
   gap: 7px;
   padding: 5px 12px;
   background: linear-gradient(180deg, rgba(14, 34, 68, 0.62) 0%, rgba(8, 24, 58, 0.55) 100%);
-  border: 1px solid rgba(64, 158, 255, 0.28);
+  border: 1px solid rgba(73, 166, 255, 0.28);
   border-radius: 4px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .rate-chip:hover {
   border-color: rgba(64, 200, 255, 0.55);
-  box-shadow: 0 0 10px rgba(64, 158, 255, 0.22);
+  box-shadow: 0 0 10px rgba(73, 166, 255, 0.22);
 }
 
 .chip-badge {
@@ -249,7 +249,7 @@ const backToAll = () => {
 
 .chip-name {
   font-size: calc(12px * var(--font-boost-sm));
-  color: #c8d6f5;
+  color: #bdd4ff;
 }
 
 .chip-value {
@@ -275,7 +275,7 @@ const backToAll = () => {
   transform: translate(-50%, -50%);
   width: 92%;
   height: 88%;
-  background: radial-gradient(ellipse at center, rgba(64, 158, 255, 0.14) 0%, rgba(64, 158, 255, 0.05) 45%, transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(73, 166, 255, 0.14) 0%, rgba(73, 166, 255, 0.05) 45%, transparent 72%);
   pointer-events: none;
 }
 
@@ -286,9 +286,9 @@ const backToAll = () => {
   z-index: 2;
   padding: 3px 9px;
   font-size: calc(12px * var(--font-boost-sm));
-  color: #bfe6ff;
+  color: #bdd4ff;
   background: rgba(8, 34, 66, 0.78);
-  border: 1px solid rgba(64, 158, 255, 0.28);
+  border: 1px solid rgba(73, 166, 255, 0.28);
   border-radius: 4px;
   pointer-events: none;
 }
@@ -305,7 +305,7 @@ const backToAll = () => {
 .back-btn {
   padding: 4px 12px;
   font-size: calc(12px * var(--font-boost-sm));
-  color: #bfe6ff;
+  color: #bdd4ff;
   background: rgba(8, 34, 66, 0.85);
   border: 1px solid rgba(64, 200, 255, 0.55);
   border-radius: 4px;

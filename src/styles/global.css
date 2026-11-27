@@ -442,12 +442,12 @@ body {
 
 .el-select-dropdown__item.is-hovering,
 .el-select-dropdown__item:hover {
-  background: rgba(64, 158, 255, 0.18);
+  background: rgba(73, 166, 255, 0.18);
   color: #ffffff;
 }
 
 .el-select-dropdown__item.is-selected {
-  color: #40e0ff;
+  color: #1affef;
   font-weight: bold;
 }
 

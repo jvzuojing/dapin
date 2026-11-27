@@ -489,7 +489,7 @@ const updateDistribution = () => {
     legend: {
       show: multiSeries,
       data: distribution.series.map((item) => item.name),
-      textStyle: { color: '#7a93c4', fontSize: chartFont(13) },
+      textStyle: { color: '#687ea9', fontSize: chartFont(13) },
       top: 0,
       right: 0,
       itemWidth: 12,
@@ -517,24 +517,24 @@ const updateDistribution = () => {
     },
     xAxis: {
       type: 'value',
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.2)' } },
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.2)' } },
       axisLabel: {
-        color: '#7a93c4',
+        color: '#687ea9',
         fontSize: chartFont(12),
         margin: 8,
         formatter: (value: number) => formatAxisCount(value)
       },
       minInterval: 1,
-      splitLine: { lineStyle: { color: 'rgba(64,158,255,0.08)' } }
+      splitLine: { lineStyle: { color: 'rgba(73,166,255,0.08)' } }
     },
     yAxis: {
       type: 'category',
       inverse: true,
       data: distribution.categories,
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.2)' } },
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.2)' } },
       axisTick: { show: false },
       axisLabel: {
-        color: '#7a93c4',
+        color: '#687ea9',
         fontSize: chartFont(12),
         margin: 10,
         rotate: 0,
@@ -611,7 +611,7 @@ const updateEntityTrend = () => {
     },
     legend: {
       data: SHOW_COMPLETION_TREND ? ['基层治理量', '完善率'] : ['基层治理量'],
-      textStyle: { color: '#7a93c4', fontSize: chartFont(13) },
+      textStyle: { color: '#687ea9', fontSize: chartFont(13) },
       top: 0,
       left: 'center',
       itemGap: 20,
@@ -622,9 +622,9 @@ const updateEntityTrend = () => {
     xAxis: {
       type: 'category',
       data: axisLabels,
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.2)' } },
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.2)' } },
       axisLabel: {
-        color: '#7a93c4',
+        color: '#687ea9',
         fontSize: chartFont(11),
         interval: 0,
         rotate: 26,
@@ -636,8 +636,8 @@ const updateEntityTrend = () => {
       {
         type: 'value',
         axisLine: { show: false },
-        axisLabel: { color: '#7a93c4', fontSize: chartFont(12), formatter: (value: number) => formatAxisCount(value) },
-        splitLine: { lineStyle: { color: 'rgba(64,158,255,0.08)' } }
+        axisLabel: { color: '#687ea9', fontSize: chartFont(12), formatter: (value: number) => formatAxisCount(value) },
+        splitLine: { lineStyle: { color: 'rgba(73,166,255,0.08)' } }
       },
       ...(SHOW_COMPLETION_TREND
         ? [{
@@ -645,7 +645,7 @@ const updateEntityTrend = () => {
             min: 0,
             max: percentAxisMax,
             axisLine: { show: false },
-            axisLabel: { color: '#7a93c4', fontSize: chartFont(12), formatter: '{value}%' },
+            axisLabel: { color: '#687ea9', fontSize: chartFont(12), formatter: '{value}%' },
             splitLine: { show: false }
           }]
         : [])
@@ -657,7 +657,7 @@ const updateEntityTrend = () => {
         data: governanceTrend,
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#67c23a' },
+            { offset: 0, color: '#35fcbd' },
             { offset: 1, color: 'rgba(103,194,58,0.2)' }
           ]),
           borderRadius: [2, 2, 0, 0]
@@ -671,14 +671,14 @@ const updateEntityTrend = () => {
             yAxisIndex: 1,
             data: completionRates,
             smooth: 0.25,
-            itemStyle: { color: '#f5a623' },
+            itemStyle: { color: '#ffa150' },
             lineStyle: { width: 2 },
             symbol: 'circle',
             symbolSize: 6,
             areaStyle: {
               color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: 'rgba(245,166,35,0.3)' },
-                { offset: 1, color: 'rgba(245,166,35,0.05)' }
+                { offset: 0, color: 'rgba(255,161,80,0.3)' },
+                { offset: 1, color: 'rgba(255,161,80,0.05)' }
               ])
             }
           }]
@@ -731,7 +731,7 @@ const updateWordCloud = () => {
             fontFamily: 'Microsoft YaHei',
             fontWeight: 'bold',
             color: () => {
-              const colors = ['#40e0ff', '#5dd39e', '#409eff', '#6ab7ff', '#3da5d9', '#5fc9a8']
+              const colors = ['#1affef', '#35fcbd', '#49a6ff', '#49a6ff', '#3da5d9', '#5fc9a8']
               return colors[Math.floor(Math.random() * colors.length)]
             }
           },
@@ -748,7 +748,7 @@ const updateWordCloud = () => {
     return
   }
 
-  const pieColors = ['#40e0ff', '#5dd39e', '#409eff', '#6ab7ff', '#f5a623', '#9b8cff', '#1ed1a8', '#5b8ff9', '#30bf78', '#ffd166']
+  const pieColors = ['#1affef', '#35fcbd', '#49a6ff', '#49a6ff', '#ffa150', '#d569ff', '#35fcbd', '#49a6ff', '#35fcbd', '#ffd02b']
 
   // 企业分类数据暂未提供：清空图表并展示空状态
   if (!entityPieConfig.value.series.length) {
@@ -760,7 +760,7 @@ const updateWordCloud = () => {
         type: 'text',
         left: 'center',
         top: 'middle',
-        style: { text: '暂无数据', fill: '#7a93c4', fontSize: chartFont(12) }
+        style: { text: '暂无数据', fill: '#687ea9', fontSize: chartFont(12) }
       }]
     }, true)
     return
@@ -770,7 +770,7 @@ const updateWordCloud = () => {
     tooltip: { trigger: 'item', formatter: '{b}: {c}' },
     title: entityPieConfig.value.titles.map(item => ({
       ...item,
-      textStyle: { color: '#7a93c4', fontSize: chartFont(12), fontWeight: 'normal' }
+      textStyle: { color: '#687ea9', fontSize: chartFont(12), fontWeight: 'normal' }
     })),
     graphic: [],
     series: entityPieConfig.value.series.map((series, index) => ({
@@ -780,12 +780,12 @@ const updateWordCloud = () => {
       radius: series.radius,
       avoidLabelOverlap: true,
       label: {
-        color: '#7a93c4',
+        color: '#687ea9',
         fontSize: chartFont(10),
         formatter: '{b}'
       },
       labelLine: {
-        lineStyle: { color: 'rgba(64,158,255,0.25)' }
+        lineStyle: { color: 'rgba(73,166,255,0.25)' }
       },
       itemStyle: {
         borderColor: 'rgba(8, 16, 38, 0.95)',
@@ -894,7 +894,7 @@ onBeforeUnmount(() => {
 
 .report-card {
   background: var(--c-card-bg, rgba(30, 50, 100, 0.35));
-  border: 1px solid var(--c-border, rgba(64, 158, 255, 0.25));
+  border: 1px solid var(--c-border, rgba(73, 166, 255, 0.25));
   border-radius: 3px;
   padding: 4px 6px;
   text-align: center;
@@ -908,14 +908,14 @@ onBeforeUnmount(() => {
 
 .rc-label {
   font-size: calc(13px * var(--font-boost-sm));
-  color: var(--c-text, #c8d6f5);
+  color: var(--c-text, #bdd4ff);
   line-height: 1.3;
 }
 
 .rc-value {
   font-size: calc(19px * var(--font-boost-md));
   font-weight: bold;
-  color: var(--c-cyan, #40e0ff);
+  color: var(--c-cyan, #1affef);
   font-family: 'DIN', 'Consolas', monospace;
   line-height: 1.2;
   white-space: nowrap;
@@ -927,16 +927,16 @@ onBeforeUnmount(() => {
   letter-spacing: -0.2px;
 }
 
-.rc-value.primary { color: #40e0ff; }
+.rc-value.primary { color: #1affef; }
 
-.rc-value.warning { color: #f5a623; }
+.rc-value.warning { color: #ffa150; }
 
-.rc-value.success { color: var(--c-green, #5dd39e); }
+.rc-value.success { color: var(--c-green, #35fcbd); }
 
 .click-hint {
   display: inline-block;
   margin-left: 4px;
-  color: #40e0ff;
+  color: #1affef;
   font-size: calc(12px * var(--font-boost-sm));
 }
 
@@ -946,8 +946,8 @@ onBeforeUnmount(() => {
 }
 
 .report-card.clickable:hover {
-  border-color: var(--c-cyan, #40e0ff);
-  box-shadow: 0 0 8px rgba(64, 224, 255, 0.3);
+  border-color: var(--c-cyan, #1affef);
+  box-shadow: 0 0 8px rgba(26, 255, 239, 0.3);
 }
 
 .report-distribution {
@@ -1039,11 +1039,11 @@ onBeforeUnmount(() => {
 
 .page-total {
   font-size: calc(12px * var(--font-boost-sm));
-  color: var(--c-text, #c8d6f5);
+  color: var(--c-text, #bdd4ff);
 }
 
 .cell-cyan {
-  color: #40e0ff;
+  color: #1affef;
   font-weight: bold;
 }
 
@@ -1056,13 +1056,13 @@ onBeforeUnmount(() => {
 }
 
 .action-link {
-  color: #40e0ff;
+  color: #1affef;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .action-link-muted {
-  color: #7a93c4;
+  color: #687ea9;
 }
 
 .urgent-tag {
@@ -1072,7 +1072,7 @@ onBeforeUnmount(() => {
   border-radius: 2px;
   font-size: calc(10px * var(--font-boost-sm));
   color: #fff;
-  background: #c2417a;
+  background: #ff4f4f;
 }
 
 .status-teal {
@@ -1085,10 +1085,10 @@ onBeforeUnmount(() => {
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
   --el-table-header-bg-color: rgba(30, 50, 100, 0.5);
-  --el-table-row-hover-bg-color: rgba(64, 158, 255, 0.12);
-  --el-table-text-color: #cfe3ff;
-  --el-table-header-text-color: #40e0ff;
-  --el-table-border-color: rgba(64, 158, 255, 0.2);
+  --el-table-row-hover-bg-color: rgba(73, 166, 255, 0.12);
+  --el-table-text-color: #bdd4ff;
+  --el-table-header-text-color: #1affef;
+  --el-table-border-color: rgba(73, 166, 255, 0.2);
 }
 
 .status-tag {
@@ -1099,20 +1099,20 @@ onBeforeUnmount(() => {
 }
 
 .status-green {
-  color: #5dd39e;
-  background: rgba(93, 211, 158, 0.15);
-  border: 1px solid rgba(93, 211, 158, 0.4);
+  color: #35fcbd;
+  background: rgba(53, 252, 189, 0.15);
+  border: 1px solid rgba(53, 252, 189, 0.4);
 }
 
 .status-orange {
-  color: #f5a623;
-  background: rgba(245, 166, 35, 0.15);
-  border: 1px solid rgba(245, 166, 35, 0.4);
+  color: #ffa150;
+  background: rgba(255, 161, 80, 0.15);
+  border: 1px solid rgba(255, 161, 80, 0.4);
 }
 
 .status-blue {
-  color: #409eff;
-  background: rgba(64, 158, 255, 0.15);
-  border: 1px solid rgba(64, 158, 255, 0.4);
+  color: #49a6ff;
+  background: rgba(73, 166, 255, 0.15);
+  border: 1px solid rgba(73, 166, 255, 0.4);
 }
 </style>

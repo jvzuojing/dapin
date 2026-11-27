@@ -492,7 +492,7 @@ onBeforeUnmount(() => {
 }
 
 .region-cascader :deep(.el-input__prefix-inner) {
-  color: rgba(64, 158, 255, 0.8) !important;
+  color: rgba(73, 166, 255, 0.8) !important;
 }
 
 /* 8 列主布局 */

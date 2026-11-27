@@ -91,8 +91,8 @@ const REPORT_CONFIG: Record<number, {
         categories: ['团中央', '民政部', '应急部', '妇联', '人力资源社会保障部', '农业农村部', '水利部', '中华全国总工会', '住房城乡建设部'],
         legend: ['报表数', '任务数'],
         series: [
-          { name: '报表数', data: [6, 1, 8, 7, 1, 1, 1, 1, 1], color: ['rgba(64,158,255,0.2)', '#409eff'] },
-          { name: '任务数', data: [7, 1, 11, 7, 1, 2, 1, 1, 1], color: ['rgba(93,211,158,0.2)', '#5dd39e'] }
+          { name: '报表数', data: [6, 1, 8, 7, 1, 1, 1, 1, 1], color: ['rgba(73,166,255,0.2)', '#49a6ff'] },
+          { name: '任务数', data: [7, 1, 11, 7, 1, 2, 1, 1, 1], color: ['rgba(53,252,189,0.2)', '#35fcbd'] }
         ]
       }
     },
@@ -110,8 +110,8 @@ const REPORT_CONFIG: Record<number, {
         categories: ['自治区农牧厅', '自治区市场监督管理局', '自治区政法委', '自治区妇女联合会', '自治区总工会', '自治区林业和草原局', '自治区司法厅'],
         legend: ['报表数', '任务数'],
         series: [
-          { name: '报表数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(64,158,255,0.2)', '#409eff'] },
-          { name: '任务数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(93,211,158,0.2)', '#5dd39e'] }
+          { name: '报表数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(73,166,255,0.2)', '#49a6ff'] },
+          { name: '任务数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(53,252,189,0.2)', '#35fcbd'] }
         ]
       }
     }
@@ -130,7 +130,7 @@ const REPORT_CONFIG: Record<number, {
         categories: ['团中央', '民政部', '应急部', '妇联', '人力资源社会保障部', '农业农村部', '水利部', '中华全国总工会', '住房城乡建设部'],
         legend: ['任务数'],
         series: [
-          { name: '任务数', data: [7, 1, 11, 7, 1, 2, 1, 1, 1], color: ['rgba(64,158,255,0.2)', '#409eff'] }
+          { name: '任务数', data: [7, 1, 11, 7, 1, 2, 1, 1, 1], color: ['rgba(73,166,255,0.2)', '#49a6ff'] }
         ]
       }
     },
@@ -148,7 +148,7 @@ const REPORT_CONFIG: Record<number, {
         categories: ['自治区农牧厅', '自治区市场监督管理局', '自治区政法委', '自治区妇女联合会', '自治区总工会', '自治区林业和草原局', '自治区司法厅'],
         legend: ['任务数'],
         series: [
-          { name: '任务数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(64,158,255,0.2)', '#409eff'] }
+          { name: '任务数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(73,166,255,0.2)', '#49a6ff'] }
         ]
       }
     }
@@ -167,7 +167,7 @@ const REPORT_CONFIG: Record<number, {
         categories: ['团中央', '民政部', '应急部', '妇联', '人力资源社会保障部', '农业农村部', '水利部', '中华全国总工会', '住房城乡建设部'],
         legend: ['任务数'],
         series: [
-          { name: '任务数', data: [7, 1, 11, 7, 1, 2, 1, 1, 1], color: ['rgba(64,158,255,0.2)', '#409eff'] }
+          { name: '任务数', data: [7, 1, 11, 7, 1, 2, 1, 1, 1], color: ['rgba(73,166,255,0.2)', '#49a6ff'] }
         ]
       }
     },
@@ -185,7 +185,7 @@ const REPORT_CONFIG: Record<number, {
         categories: ['自治区农牧厅', '自治区市场监督管理局', '自治区政法委', '自治区妇女联合会', '自治区总工会', '自治区林业和草原局', '自治区司法厅'],
         legend: ['任务数'],
         series: [
-          { name: '任务数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(64,158,255,0.2)', '#409eff'] }
+          { name: '任务数', data: [0, 0, 0, 0, 0, 0, 0], color: ['rgba(73,166,255,0.2)', '#49a6ff'] }
         ]
       }
     }
@@ -668,14 +668,14 @@ export function useScaledData() {
       series.push({
         name: '报表数',
         data: list.map((item) => item.reportCount ?? 0),
-        color: ['rgba(64,158,255,0.2)', '#409eff']
+        color: ['rgba(73,166,255,0.2)', '#49a6ff']
       })
     }
     if (hasTask) {
       series.push({
         name: '任务数',
         data: list.map((item) => item.taskCount ?? 0),
-        color: ['rgba(93,211,158,0.2)', '#5dd39e']
+        color: ['rgba(53,252,189,0.2)', '#35fcbd']
       })
     }
 

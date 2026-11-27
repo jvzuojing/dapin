@@ -89,20 +89,20 @@
       <div class="panel-title">
         <span class="panel-title-text">用户部门分布统计</span>
       </div>
-      <div ref="tableHost" class="dept-table-wrap">
-        <el-table :data="displayDeptList" size="small" :show-header="false" class="dept-table" height="100%">
-          <el-table-column type="index" width="50" />
-          <el-table-column prop="name" label="部门名称" />
-          <el-table-column prop="count" label="账号总数" width="80" align="center">
-            <template #default="{ row }">
-              <span class="count-num">{{ row.count }}</span>
-            </template>
-          </el-table-column>
-        </el-table>
+      <div class="dept-table-wrap">
+        <div ref="tableHost" class="dept-table-host">
+          <el-table :data="displayDeptList" size="small" :show-header="false" class="dept-table" height="100%">
+            <el-table-column type="index" width="50" />
+            <el-table-column prop="name" label="部门名称" />
+            <el-table-column prop="count" label="账号总数" width="80" align="center">
+              <template #default="{ row }">
+                <span class="count-num">{{ row.count }}</span>
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
       </div>
     </div>
-
-    <!-- 按验收反馈移除「查看更多」弹窗：列表直接展示全量并自动滚动 -->
   </div>
 </template>
 
@@ -219,18 +219,18 @@ const levelSegments = computed(() => {
   const depth = selectedRegion.value.length
   if (depth <= 1) {
     return [
-      { value: lvl.autonomous, name: '自治区级', itemStyle: { color: '#409eff' } },
-      { value: lvl.city, name: '盟市级', itemStyle: { color: '#40e0ff' } },
-      { value: lvl.county, name: '旗县区级', itemStyle: { color: '#5dd39e' } }
+      { value: lvl.autonomous, name: '自治区级', itemStyle: { color: '#49a6ff' } },
+      { value: lvl.city, name: '盟市级', itemStyle: { color: '#1affef' } },
+      { value: lvl.county, name: '旗县区级', itemStyle: { color: '#35fcbd' } }
     ]
   } else if (depth === 2) {
     return [
-      { value: lvl.city, name: '盟市级', itemStyle: { color: '#40e0ff' } },
-      { value: lvl.county, name: '旗县区级', itemStyle: { color: '#5dd39e' } }
+      { value: lvl.city, name: '盟市级', itemStyle: { color: '#1affef' } },
+      { value: lvl.county, name: '旗县区级', itemStyle: { color: '#35fcbd' } }
     ]
   }
   return [
-    { value: lvl.county, name: '旗县区级', itemStyle: { color: '#5dd39e' } }
+    { value: lvl.county, name: '旗县区级', itemStyle: { color: '#35fcbd' } }
   ]
 })
 
@@ -246,7 +246,7 @@ const updateCountyRing = () => {
         type: 'pie',
         radius: ['54%', '82%'],
         center: ['50%', '50%'],
-        itemStyle: { shadowBlur: 10, shadowColor: 'rgba(64,158,255,0.35)' },
+        itemStyle: { shadowBlur: 10, shadowColor: 'rgba(73,166,255,0.35)' },
         label: { show: false },
         labelLine: { show: false },
         emphasis: {
@@ -265,8 +265,8 @@ const updateCountyRing = () => {
           position: 'center',
           formatter: `{total|${total.toLocaleString()}}\n{label|总数}`,
           rich: {
-            total: { fontSize: chartFont(15), fontWeight: 'bold', color: '#40e0ff', align: 'center' },
-            label: { fontSize: chartFont(11), color: '#7a93c4', align: 'center', padding: [1, 0, 0, 0] }
+            total: { fontSize: chartFont(15), fontWeight: 'bold', color: '#1affef', align: 'center' },
+            label: { fontSize: chartFont(11), color: '#687ea9', align: 'center', padding: [1, 0, 0, 0] }
           }
         },
         labelLine: { show: false },
@@ -304,12 +304,12 @@ const updateCoverageRings = () => {
           type: 'pie',
           radius: ['54%', '82%'],
           center: ['50%', '50%'],
-          itemStyle: { shadowBlur: 8, shadowColor: 'rgba(64,158,255,0.35)' },
+          itemStyle: { shadowBlur: 8, shadowColor: 'rgba(73,166,255,0.35)' },
           label: { show: false },
           labelLine: { show: false },
           data: [
-            { value: townshipRate, name: '已覆盖', itemStyle: { color: '#40e0ff' } },
-            { value: 100 - townshipRate, name: '未覆盖', itemStyle: { color: 'rgba(64,224,255,0.15)' } }
+            { value: townshipRate, name: '已覆盖', itemStyle: { color: '#1affef' } },
+            { value: 100 - townshipRate, name: '未覆盖', itemStyle: { color: 'rgba(26,255,239,0.15)' } }
           ]
         }
       ]
@@ -328,12 +328,12 @@ const updateCoverageRings = () => {
           type: 'pie',
           radius: ['54%', '82%'],
           center: ['50%', '50%'],
-          itemStyle: { shadowBlur: 8, shadowColor: 'rgba(93,211,158,0.35)' },
+          itemStyle: { shadowBlur: 8, shadowColor: 'rgba(53,252,189,0.35)' },
           label: { show: false },
           labelLine: { show: false },
           data: [
-            { value: villageRate, name: '已覆盖', itemStyle: { color: '#5dd39e' } },
-            { value: 100 - villageRate, name: '未覆盖', itemStyle: { color: 'rgba(93,211,158,0.15)' } }
+            { value: villageRate, name: '已覆盖', itemStyle: { color: '#35fcbd' } },
+            { value: 100 - villageRate, name: '未覆盖', itemStyle: { color: 'rgba(53,252,189,0.15)' } }
           ]
         }
       ]
@@ -366,7 +366,7 @@ const updateTrendChart = () => {
     },
     legend: {
       data: ['用户数', '村社覆盖率'],
-      textStyle: { color: '#7a93c4', fontSize: chartFont(15) },
+      textStyle: { color: '#687ea9', fontSize: chartFont(15) },
       top: 0,
       left: 'center',
       itemGap: 22,
@@ -377,9 +377,9 @@ const updateTrendChart = () => {
     xAxis: {
       type: 'category',
       data: userTrendData.value.regions,
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.3)' } },
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.3)' } },
       axisLabel: {
-        color: '#a9c8f5',
+        color: '#bdd4ff',
         fontSize: chartFont(11, true),
         interval: 0,
         rotate: 52,
@@ -392,8 +392,8 @@ const updateTrendChart = () => {
         type: 'value',
         splitNumber: 5,
         axisLine: { show: false },
-        axisLabel: { color: '#7a93c4', fontSize: chartFont(14), formatter: (value: number) => formatAxisCount(value) },
-        splitLine: { lineStyle: { color: 'rgba(64,158,255,0.1)' } }
+        axisLabel: { color: '#687ea9', fontSize: chartFont(14), formatter: (value: number) => formatAxisCount(value) },
+        splitLine: { lineStyle: { color: 'rgba(73,166,255,0.1)' } }
       },
       {
         type: 'value',
@@ -401,7 +401,7 @@ const updateTrendChart = () => {
         max: 100,
         interval: 20,
         axisLine: { show: false },
-        axisLabel: { color: '#7a93c4', fontSize: chartFont(14), formatter: '{value}%' },
+        axisLabel: { color: '#687ea9', fontSize: chartFont(14), formatter: '{value}%' },
         splitLine: { show: false }
       }
     ],
@@ -412,8 +412,8 @@ const updateTrendChart = () => {
         data: userTrendData.value.userCounts,
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#409eff' },
-            { offset: 1, color: 'rgba(64,158,255,0.2)' }
+            { offset: 0, color: '#49a6ff' },
+            { offset: 1, color: 'rgba(73,166,255,0.2)' }
           ]),
           borderRadius: [2, 2, 0, 0]
         },
@@ -428,7 +428,7 @@ const updateTrendChart = () => {
         clip: true,
         symbol: 'circle',
         symbolSize: 7,
-        itemStyle: { color: '#67c23a' },
+        itemStyle: { color: '#35fcbd' },
         lineStyle: { width: 3 },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -538,6 +538,11 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
+.left-dept .dept-table-host {
+  width: 100%;
+  height: 100%;
+}
+
 .dept-table { height: 100%; }
 
 /* 数据卡片 */
@@ -628,7 +633,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   font-size: calc(13px * var(--font-boost-sm));
-  color: var(--c-text, #c8d6f5);
+  color: var(--c-text, #bdd4ff);
   white-space: nowrap;
 }
 
@@ -648,7 +653,7 @@ onBeforeUnmount(() => {
 
 .ring-label {
   font-size: calc(12px * var(--font-boost-sm));
-  color: var(--c-cyan, #40e0ff);
+  color: var(--c-cyan, #1affef);
   text-align: center;
   flex-shrink: 0;
   line-height: 1.15;
@@ -709,7 +714,7 @@ onBeforeUnmount(() => {
   margin-top: 1px;
   font-size: calc(11px * var(--font-boost-sm));
   line-height: 1.15;
-  color: var(--c-text-dim, #7a93c4);
+  color: var(--c-text-dim, #687ea9);
   text-align: left;
   white-space: nowrap;
 }
@@ -730,11 +735,11 @@ onBeforeUnmount(() => {
   font-family: 'DIN', 'Consolas', monospace;
   text-align: center;
   white-space: nowrap;
-  color: #40e0ff;
+  color: #1affef;
 }
 
 .coverage-rate-text.village {
-  color: #5dd39e;
+  color: #35fcbd;
 }
 
 /* 趋势图 */
@@ -750,17 +755,17 @@ onBeforeUnmount(() => {
 }
 
 .dept-table :deep(td) {
-  color: var(--c-text, #c8d6f5) !important;
+  color: var(--c-text, #bdd4ff) !important;
   font-size: calc(13px * var(--font-boost-sm)) !important;
   padding: 2px 0 !important;
 }
 
 .dept-table :deep(.el-table__row:hover > td) {
-  background: rgba(64, 158, 255, 0.08) !important;
+  background: rgba(73, 166, 255, 0.08) !important;
 }
 
 .count-num {
-  color: var(--c-cyan, #40e0ff);
+  color: var(--c-cyan, #1affef);
   font-weight: bold;
   font-family: 'DIN', 'Consolas', monospace;
   font-size: calc(15px * var(--font-boost-md));

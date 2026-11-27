@@ -5,6 +5,8 @@ interface AutoScrollOptions {
   speed?: number
   /** 滚到底部后停留多久回到顶部，默认 1200ms */
   resetDelay?: number
+  /** 滚动容器选择器，默认 el-table 的 '.el-scrollbar__wrap'；普通 div 列表可传自定义类名 */
+  selector?: string
 }
 
 /**
@@ -20,7 +22,7 @@ export function useTableAutoScroll(
   itemCount: () => number,
   options: AutoScrollOptions = {}
 ) {
-  const { speed = 1, resetDelay = 1200 } = options
+  const { speed = 1, resetDelay = 1200, selector = '.el-scrollbar__wrap' } = options
   let wrap: HTMLElement | null = null
   let timer: ReturnType<typeof setInterval> | null = null
   let paused = false
@@ -61,7 +63,7 @@ export function useTableAutoScroll(
     await nextTick()
     const el = host.value
     if (!el) return
-    wrap = el.querySelector<HTMLElement>('.el-scrollbar__wrap')
+    wrap = el.querySelector<HTMLElement>(selector)
     if (!wrap) {
       if (retry < 6) setTimeout(() => void bind(retry + 1), 300)
       return

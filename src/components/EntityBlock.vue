@@ -11,9 +11,8 @@
     <div class="block-body">
       <div class="block-main">
         <div ref="trendRef" class="block-chart"></div>
-        <div class="chart-caption">{{ axisTitle }}</div>
       </div>
-      <div v-if="rightMode !== 'none'" class="block-side">
+      <div v-if="rightMode !== 'none'" class="block-side" :class="{ 'side-single': donuts.length === 1 }">
         <div v-if="rightMode === 'wordcloud'" class="side-cloud-item">
           <div class="donut-title">{{ cloudTitle }}</div>
           <div ref="cloudRef" class="side-cloud"></div>
@@ -53,8 +52,6 @@ const props = withDefaults(defineProps<{
   rates: number[]
   cloudWords?: Array<{ name: string; value: number }>
   donuts?: DonutGroup[]
-  /** 柱状图下方的说明文字：表明这组柱子代表什么数据 */
-  axisTitle?: string
   /** 词云上方的小标题 */
   cloudTitle?: string
   /** 数据是否为空（空则显示占位） */
@@ -63,7 +60,6 @@ const props = withDefaults(defineProps<{
   tagTotal: '',
   cloudWords: () => [],
   donuts: () => [],
-  axisTitle: '按地区分布 · 基层治理量',
   cloudTitle: '主要标签分布情况',
   empty: false
 })
@@ -85,7 +81,7 @@ let cloudChart: echarts.ECharts | null = null
 const donutCharts: echarts.ECharts[] = []
 let ro: ResizeObserver | null = null
 
-const PIE_COLORS = ['#40e0ff', '#5dd39e', '#409eff', '#6ab7ff', '#f5a623', '#9b8cff', '#1ed1a8', '#5b8ff9', '#30bf78', '#ffd166']
+const PIE_COLORS = ['#1affef', '#35fcbd', '#49a6ff', '#49a6ff', '#ffa150', '#d569ff', '#35fcbd', '#49a6ff', '#35fcbd', '#ffd02b']
 
 /** 刻度文字：完整地区名最多 7 字（超出省略），竖排每字一行，保证 12 个刻度全部显示 */
 const axisLabelText = (label: string) => {
@@ -106,7 +102,7 @@ const renderTrend = () => {
     },
     legend: {
       data: ['基层治理量'],
-      textStyle: { color: '#a9c8f5', fontSize: chartFont(12) },
+      textStyle: { color: '#bdd4ff', fontSize: chartFont(12) },
       top: 0,
       left: 'center',
       itemWidth: 10,
@@ -116,10 +112,10 @@ const renderTrend = () => {
     xAxis: {
       type: 'category',
       data: props.axisLabels,
-      axisLine: { lineStyle: { color: 'rgba(64,158,255,0.2)' } },
-      axisTick: { alignWithLabel: true, lineStyle: { color: 'rgba(64,158,255,0.25)' } },
+      axisLine: { lineStyle: { color: 'rgba(73,166,255,0.2)' } },
+      axisTick: { alignWithLabel: true, lineStyle: { color: 'rgba(73,166,255,0.25)' } },
       axisLabel: {
-        color: '#cfe4ff', fontSize: chartFont(11), lineHeight: 15, interval: 0, rotate: 0, margin: 8,
+        color: '#bdd4ff', fontSize: chartFont(11), lineHeight: 15, interval: 0, rotate: 0, margin: 8,
         formatter: (v: string) => axisLabelText(v)
       }
     },
@@ -127,7 +123,7 @@ const renderTrend = () => {
       type: 'value',
       axisLine: { show: false },
       axisLabel: { color: '#9ab9e6', fontSize: chartFont(11) },
-      splitLine: { lineStyle: { color: 'rgba(64,158,255,0.08)' } }
+      splitLine: { lineStyle: { color: 'rgba(73,166,255,0.08)' } }
     },
     series: [{
       name: '基层治理量',
@@ -135,7 +131,7 @@ const renderTrend = () => {
       data: props.trend,
       itemStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: '#67c23a' },
+          { offset: 0, color: '#35fcbd' },
           { offset: 1, color: 'rgba(103,194,58,0.2)' }
         ]),
         borderRadius: [2, 2, 0, 0]
@@ -172,6 +168,8 @@ const renderCloud = () => {
 }
 
 const renderDonuts = () => {
+  /** 单个环图时放大居中显示（如房屋治理只有「房屋类型分布」一个环） */
+  const single = props.donuts.length === 1
   props.donuts.forEach((g, i) => {
     const el = donutRefs[i]
     if (!el) return
@@ -179,19 +177,20 @@ const renderDonuts = () => {
     if (!chart) {
       chart = echarts.init(el, undefined, { devicePixelRatio: dpr })
       donutCharts[i] = chart
+      ro?.observe(el)
     }
     chart.setOption({
       tooltip: { trigger: 'item', formatter: '{b}: {c}' },
       series: [{
         type: 'pie',
         center: ['50%', '50%'],
-        radius: ['42%', '68%'],
-        label: {
-          color: '#7a93c4',
-          fontSize: chartFont(10),
-          formatter: '{b}\n{c}'
-        },
-        labelLine: { length: 6, length2: 6, lineStyle: { color: 'rgba(64,158,255,0.3)' } },
+        radius: single ? ['40%', '78%'] : ['42%', '68%'],
+        label: single
+          ? { position: 'inside', color: '#062033', fontWeight: 'bold', fontSize: chartFont(11), formatter: '{b}\n{c}' }
+          : { color: '#687ea9', fontSize: chartFont(10), formatter: '{b}\n{c}' },
+        labelLine: single
+          ? { show: false }
+          : { length: 6, length2: 6, lineStyle: { color: 'rgba(73,166,255,0.3)' } },
         itemStyle: { borderColor: 'rgba(8,16,38,0.95)', borderWidth: 2 },
         data: g.data.map((d, di) => ({ ...d, itemStyle: { color: PIE_COLORS[di % PIE_COLORS.length] } }))
       }]
@@ -254,7 +253,7 @@ defineExpose({ resize: () => {
   flex-direction: column;
   min-height: 0;
   min-width: 0;
-  border: 1px solid rgba(64, 158, 255, 0.14);
+  border: 1px solid rgba(73, 166, 255, 0.14);
   border-radius: 4px;
   background: rgba(10, 26, 58, 0.28);
   padding: 4px 6px 2px;
@@ -273,7 +272,7 @@ defineExpose({ resize: () => {
 .block-title {
   font-size: calc(15px * var(--font-boost-md));
   font-weight: bold;
-  color: #40e0ff;
+  color: #1affef;
   letter-spacing: 1px;
   line-height: 1.2;
 }
@@ -288,9 +287,9 @@ defineExpose({ resize: () => {
 
 .block-stat {
   font-size: calc(12px * var(--font-boost-sm));
-  color: #bcd9ff;
+  color: #bdd4ff;
   background: rgba(30, 50, 100, 0.5);
-  border: 1px solid rgba(64, 158, 255, 0.3);
+  border: 1px solid rgba(73, 166, 255, 0.3);
   border-radius: 3px;
   padding: 2px 10px;
   white-space: nowrap;
@@ -299,7 +298,7 @@ defineExpose({ resize: () => {
 .block-stat b {
   margin-left: 4px;
   font-size: calc(18px * var(--font-boost-md));
-  color: #40e0ff;
+  color: #1affef;
   font-family: 'DIN', 'Consolas', monospace;
   font-weight: bold;
 }
@@ -324,17 +323,6 @@ defineExpose({ resize: () => {
   width: 100%;
   min-width: 0;
   min-height: 0;
-}
-
-.chart-caption {
-  flex: 0 0 auto;
-  text-align: center;
-  font-size: calc(12px * var(--font-boost-sm));
-  font-weight: 500;
-  line-height: 15px;
-  color: #cfe4ff;
-  letter-spacing: 0.5px;
-  padding-bottom: 1px;
 }
 
 .block-side {
@@ -366,9 +354,12 @@ defineExpose({ resize: () => {
   flex: 0 0 auto;
   text-align: center;
   font-size: calc(12px * var(--font-boost-sm));
-  color: #bcd9ff;
+  color: #bdd4ff;
   padding-top: 2px;
 }
 
 .side-donut { flex: 1; min-height: 0; }
+
+/* 单环图时加宽右侧区域，环图放大且居中不局促（如房屋治理只有「房屋类型分布」） */
+.block-side.side-single { flex: 1.35 1 0; }
 </style>
