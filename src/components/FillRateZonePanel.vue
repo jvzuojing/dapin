@@ -49,9 +49,8 @@ const CHIP_DEFS = [
   { key: 'autonomous', shortName: '自治区', label: '自治区级部门填报率', color: '#1affef' },
   { key: 'city', shortName: '盟市', label: '盟市级部门填报率', color: '#35fcbd' },
   { key: 'county', shortName: '旗县区', label: '旗县区部门填报率', color: '#8a7dff' },
-  { key: 'township', shortName: '镇街', label: '镇街（苏木）填报率', color: '#ffa150' },
-  { key: 'village', shortName: '村社', label: '村社（嘎查）填报率', color: '#49a6ff' }
-] as const
+  { key: 'township', shortName: '镇街', label: '镇街（苏木）填报率', color: '#ffa150' }
+] as const // 「村社（嘎查）填报率」按要求隐藏
 
 const clampPercent = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 0)
 
