@@ -54,14 +54,6 @@ const CHIP_DEFS = [
 
 const clampPercent = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 0)
 
-const chips = computed(() => {
-  const raw = fillRateData.value as Record<string, unknown>
-  return CHIP_DEFS.map((def) => {
-    const percent = clampPercent(Number(raw[def.key]))
-    return { ...def, percent, text: `${percent.toFixed(2)}%` }
-  })
-})
-
 /** 覆盖率字符串 → 0~100 数值（兼容 "88.5" / "88.5%" / null） */
 const parseRate = (value: unknown) => {
   const numeric = Number(String(value ?? '').replace('%', '').trim())
@@ -106,6 +98,33 @@ const codeAt = (index: number) => {
 }
 const cityCode = computed(() => codeAt(1))
 const countyCode = computed(() => codeAt(2))
+
+/**
+ * 当前行政层级：1=自治区 / 2=盟市 / 3=旗县区。
+ * 优先用地图下钻状态（cityCode/countyCode），没有下钻时看选中路径末级国标码：
+ * 前 2 位后全 0 = 自治区，第 3–4 位非 0 = 盟市，第 5–6 位非 0 = 旗县区。
+ * 这样默认登录就是盟市/旗县账号时也能正确裁剪填报率芯片。
+ */
+const regionLevel = computed(() => {
+  if (countyCode.value) return 3
+  if (cityCode.value) return 2
+  const code = selectedRegion.value[selectedRegion.value.length - 1] ?? ''
+  if (/^\d{6}/.test(code)) {
+    if (code.slice(4, 6) !== '00') return 3
+    if (code.slice(2, 6) !== '0000') return 2
+  }
+  return 1
+})
+
+/** 按层级裁剪芯片：盟市去掉自治区级，旗县区再去掉盟市级；村社（嘎查）已按要求隐藏 */
+const chips = computed(() => {
+  const raw = fillRateData.value as Record<string, unknown>
+  const defs = CHIP_DEFS.slice(regionLevel.value === 1 ? 0 : regionLevel.value === 2 ? 1 : 2)
+  return defs.map((def) => {
+    const percent = clampPercent(Number(raw[def.key]))
+    return { ...def, percent, text: `${percent.toFixed(2)}%` }
+  })
+})
 
 /** 6 位国标码 → 与区划树一致的 12 位码，保证兜底路径也能被左上角级联选中 */
 const toRegionCode = (code: string, fallback = '') =>
