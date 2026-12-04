@@ -266,7 +266,7 @@ export async function loadGlobalData(code?: string): Promise<void> {
   try {
     const results = await Promise.allSettled([
       dashboardApi.getReportStats('country', effective),
-      dashboardApi.getAccessTrend(effective),
+      dashboardApi.getAccessTrend(effective, accessTimeType.value),
       dashboardApi.getAccessLoginNum(effective)
     ])
 
@@ -303,16 +303,25 @@ export async function loadAccessList(type: 'region' | 'dept'): Promise<void> {
   }
 }
 
-/** 切换「地区/部门使用情况」的查询周期：只重拉已加载过的路，没点过 tab 的仍等点击 */
+/** 切换查询周期：趋势图按新周期重拉，地区/部门只重拉已加载过的路 */
 export async function setAccessTimeType(timeType: string): Promise<void> {
   accessTimeType.value = timeType
+  if (!apiConfig.useApi) return
   const types: Array<'region' | 'dept'> = []
   if (accessRegionList.value) types.push('region')
   if (accessDeptList.value) types.push('dept')
-  if (!types.length || !apiConfig.useApi) return
   accessTimeLoading.value = true
   try {
-    await Promise.all(types.map((type) => fetchAccessInto(type)))
+    const code = await waitForRegionCode()
+    const tasks: Promise<unknown>[] = types.map((type) => fetchAccessInto(type))
+    if (code) {
+      tasks.push(
+        dashboardApi.getAccessTrend(code, timeType).then((res) => {
+          accessTrend.value = res
+        })
+      )
+    }
+    await Promise.allSettled(tasks)
   } finally {
     accessTimeLoading.value = false
   }

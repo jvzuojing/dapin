@@ -168,7 +168,7 @@ const renderCharts = () => {
           formatter: (params: any) => {
             const p = Array.isArray(params) ? params[0] : params
             if (!p) return ''
-            return `${p.name}<br/>报表数：${p.value} 张`
+            return `${p.name}<br/>数据表数：${p.value} 张`
           }
         },
         grid: { top: 4, right: 26, bottom: 4, left: 12, containLabel: true },
